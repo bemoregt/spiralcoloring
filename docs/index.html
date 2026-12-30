@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpiralColoring — 내 사진으로 만드는 나선 색칠 도안</title>
+<meta name="description" content="사진을 끌어다 놓으면 나선 색칠 도안이 되는 무료 macOS 앱">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{--bg:#faf8f4;--fg:#1c1b19;--sub:#6b675f;--card:#fff;--line:#e6e1d8;--accent:#d8432f}
+@media(prefers-color-scheme:dark){:root{--bg:#141312;--fg:#f1eee8;--sub:#a39e94;--card:#1f1d1b;--line:#35322e;--accent:#ff7a63}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{max-width:920px;margin:0 auto;padding:56px 20px}
+header{text-align:center}
+header img{width:104px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.3;margin:12px 0}
+h2{font-size:23px;margin:56px 0 18px;text-align:center}
+p.lead{color:var(--sub);font-size:18px}
+.cmd{display:flex;gap:10px;align-items:center;background:#1c1b19;color:#f6f3ec;border-radius:12px;padding:14px 16px;margin:24px auto 8px;max-width:620px;text-align:left}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;font:14px ui-monospace,Menlo,monospace}
+.cmd button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}
+small{color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+figure,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+figure img{width:100%;display:block;background:#fff;border-radius:8px}
+figcaption{text-align:center;padding-top:10px;color:var(--sub)}
+footer{margin-top:64px;text-align:center;color:var(--sub);font-size:14px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="assets/icon.png" alt="">
+  <h1>칠하면 내 사진이 나타난다</h1>
+  <p class="lead">사진을 끌어다 놓으면 나선 색칠 도안이 되는 무료 macOS 앱, SpiralColoring</p>
+  <div class="cmd">
+    <code id="c">brew install --cask bemoregt/tap/spiralcoloring</code>
+    <button onclick="navigator.clipboard.writeText(document.getElementById('c').textContent).then(()=>this.textContent='복사됨')">복사</button>
+  </div>
+  <small>macOS 14 이상 · Apple Silicon / Intel</small>
+</header>
+
+<h2>사진 → 도안 → 완성</h2>
+<div class="grid">
+  <figure><img src="assets/original.jpg" alt="고양이 원본 그림"><figcaption>1. 사진을 넣으면</figcaption></figure>
+  <figure><img src="assets/template.jpg" alt="나선 색칠 도안"><figcaption>2. 나선 도안이 되고</figcaption></figure>
+  <figure><img src="assets/finished.jpg" alt="나선을 칠해 고양이가 나타난 모습"><figcaption>3. 칠하면 나타납니다</figcaption></figure>
+</div>
+
+<h2>원리는 선의 굵기</h2>
+<div class="grid">
+  <figure><img src="assets/detail.jpg" alt="폭이 달라지는 나선 확대"><figcaption>도안 확대: 폭이 넓어졌다 좁아집니다</figcaption></figure>
+  <div class="card">
+    <p>나선을 따라 두 선 사이의 폭이 사진의 어두운 곳에서는 넓게, 밝은 곳에서는 좁게 그려집니다.</p>
+    <p style="margin-top:12px">안을 칠하고 한 발짝 물러서면, 굵은 부분이 모여 그림이 됩니다.</p>
+  </div>
+</div>
+
+<h2>할 수 있는 것</h2>
+<div class="grid">
+  <div class="card"><b>끌어 놓기</b><br>사진을 창에 놓으면 바로 변환합니다. 위치와 확대를 맞출 수 있습니다.</div>
+  <div class="card"><b>세밀한 조절</b><br>바퀴 수, 선 굵기, 밝기, 대비, 선명도를 바꿀 수 있습니다.</div>
+  <div class="card"><b>인쇄용 저장</b><br>A4 벡터 PDF, 300dpi PNG, 정답용 완성본을 저장합니다.</div>
+  <div class="card"><b>내 Mac 안에서만</b><br>사진을 어디에도 전송하지 않습니다.</div>
+</div>
+
+<h2>설치 후 실행</h2>
+<div class="cmd"><code>open -a SpiralColoring</code></div>
+
+<footer>Apple 공증을 받지 않은 앱이며, 설치할 때 격리 속성을 자동으로 해제합니다.<br>
+<a href="https://github.com/bemoregt/spiralcoloring">GitHub</a></footer>
+</main>
+</body>
+</html>
